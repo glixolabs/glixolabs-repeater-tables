@@ -1,0 +1,98 @@
+/*
+ * GlixoLabs Repeater Tables: the only free asset (spec section 4).
+ *
+ * Default styles meet spec section 9 on any page background: text #1a1a1a on #ffffff or #f2f2f2 (at least 15:1),
+ * cell borders #767676 (4.5:1 on #ffffff, 4:1 on #f2f2f2), the focus outline #1d4ed8 (6.7:1 on #ffffff).
+ * The Style tab's controls override these with {{WRAPPER}} .glrt selectors, which are more specific.
+ */
+
+.glrt {
+	max-width: 100%;
+	min-width: 0;
+}
+
+/* The region scrolls sideways on narrow screens, so the page itself never does. */
+.glrt-scroll {
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+/* Keyboard focus on the region: an outline, never a box-shadow alone (forced colors drop shadows). */
+.glrt-scroll:focus-visible {
+	outline: 3px solid #1d4ed8;
+	outline-offset: 2px;
+}
+
+.glrt-table {
+	width: 100%;
+	border-collapse: collapse;
+	color: #1a1a1a;
+	background-color: #ffffff;
+}
+
+.glrt-table caption {
+	caption-side: top;
+	padding-bottom: 0.5em;
+	text-align: start;
+	font-weight: 600;
+}
+
+/* No fixed heights or widths, so text spacing and zoom grow the cells instead of clipping them. */
+.glrt-table th,
+.glrt-table td {
+	padding: 0.5em 0.75em;
+	border: 1px solid #767676;
+	text-align: start;
+	vertical-align: top;
+}
+
+/*
+ * Cell backgrounds, under .glrt so they outrank theme table rules: Hello Elementor stripes odd rows and tints hovered
+ * rows with `table tbody > tr:nth-child(odd) > td`, which beats a plain .glrt-table td. Without this, "Striped rows"
+ * off still showed the theme's stripes. The Style tab's rules are more specific again, so they still override.
+ */
+.glrt .glrt-table th,
+.glrt .glrt-table td {
+	background-color: #ffffff;
+}
+
+.glrt .glrt-table thead th {
+	font-weight: 700;
+	background-color: #f2f2f2;
+	border-bottom: 2px solid #1a1a1a;
+}
+
+/* The caption stays in the accessibility tree when "Show caption on the page" is off. */
+.glrt-sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/*
+ * Forced colors (Windows contrast themes) drop backgrounds, so header cells keep a heavy weight and every cell keeps
+ * a border. !important because a Style tab rule (border style "None", a light header weight) would otherwise remove
+ * the only thing that still marks the grid and the headers.
+ */
+@media (forced-colors: active) {
+	.glrt-table th,
+	.glrt-table td {
+		border-width: 1px !important;
+		border-style: solid !important;
+		border-color: CanvasText !important;
+	}
+
+	.glrt-table th {
+		font-weight: 700 !important;
+	}
+
+	.glrt-scroll:focus-visible {
+		outline: 3px solid Highlight;
+	}
+}
